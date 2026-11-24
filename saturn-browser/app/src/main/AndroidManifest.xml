@@ -12,6 +12,9 @@
     <!-- Package visibility (API 30+): without this, resolving the favorites-import picker returns
          null even where DocumentsUI exists, and every box would look picker-less. -->
     <queries>
+        <!-- Saturn's setup guide needs to distinguish an installed Persian Keyboard from one
+             the viewer has not downloaded yet. Keep visibility limited to this package. -->
+        <package android:name="app.agseyl.persiankeyboard" />
         <intent>
             <action android:name="android.intent.action.OPEN_DOCUMENT" />
             <data android:mimeType="*/*" />

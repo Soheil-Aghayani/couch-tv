@@ -1,12 +1,12 @@
 {
-  "tag_name": "v1.0.4",
+  "tag_name": "v1.0.5",
   "html_url": "https://app.agseyl.ir/couch-tv/#apps",
-  "body": "First launch now guides you to set Saturn as the default browser and prepare Persian Keyboard. Android confirms each change.",
+  "body": "First-run and keyboard setup open with their main choices visible and focused on a TV. Saturn also checks whether Persian Keyboard is installed before offering setup steps.",
   "assets": [
     {
-      "name": "saturn-browser-1.0.4.apk",
-      "browser_download_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.4.apk",
-      "size": 5206723
+      "name": "saturn-browser-1.0.5.apk",
+      "browser_download_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.5.apk",
+      "size": 5206789
     }
   ]
 }

@@ -997,10 +997,15 @@ class MainActivity : Activity() {
                 .setNegativeButton(R.string.first_run_setup_later, null)
                 .create()
             dialog.setOnShowListener {
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val setUpButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                setUpButton.setOnClickListener {
                     openSetup = true
                     dialog.dismiss()
                 }
+                // Android TV can initially focus the button panel itself, leaving both labels
+                // visually blank until the viewer presses a direction. Put focus on the primary
+                // action so the first-run choice is immediately legible and usable by D-pad.
+                setUpButton.requestFocus()
             }
             dialog.setOnDismissListener {
                 if (openSetup) layout.post { showSettings(focusSetup = true) }
@@ -1083,7 +1088,13 @@ class MainActivity : Activity() {
                 dialog.setPositiveButton(R.string.keyboard_setup_open_settings) { _, _ -> openKeyboardSettings() }
             KeyboardSetupState.READY -> dialog.setPositiveButton(android.R.string.ok, null)
         }
-        dialog.show()
+        val setupDialog = dialog.create()
+        setupDialog.setOnShowListener {
+            // As with the welcome setup, start on the action so the label is visible immediately
+            // on TV layouts that initially focus only the dialog's button panel.
+            setupDialog.getButton(AlertDialog.BUTTON_POSITIVE).requestFocus()
+        }
+        setupDialog.show()
     }
 
     private fun openKeyboardSettings() {

@@ -1,3 +1,7 @@
+# Saturn Browser 1.0.5
+
+- First-run and keyboard setup dialogs now open with their main action visibly focused, so the choices are clear from the start on a TV.
+
 # Saturn Browser 1.0.4
 
 - First launch offers one clear setup path for the default browser and Persian Keyboard.
