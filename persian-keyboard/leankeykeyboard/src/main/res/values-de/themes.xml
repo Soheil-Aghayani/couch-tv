@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="keyboard_themes">
+        <item>Standardthema|Default</item>
+        <item>Schwarzes Dunkel|Dark</item>
+        <item>Minze Dunkel|Dark2</item>
+        <item>Grafit Dunkel|Dark3</item>
+        <item>Hell|Light</item>
+        <item>System|System</item>
+        <item>Dynamic Color|Dynamic</item>
+    </string-array>
+</resources>

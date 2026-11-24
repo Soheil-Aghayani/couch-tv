@@ -19,3 +19,8 @@ The app does not bypass DRM or guarantee access to any broadcaster. It plays onl
 
 To make Saturn the default browser, open **Settings → Browsing → Default browser**. Android
 shows its own confirmation screen, and Saturn becomes the default only if the user chooses it.
+
+To use Persian Keyboard, open **Settings → TV keyboard → Get keyboard** to download it. After
+installing, open **Settings → TV keyboard → Open keyboard settings**, then enable Persian Keyboard
+and choose it as the current input method. Android requires these choices from the user; Saturn
+cannot change the default browser or input method on its own.

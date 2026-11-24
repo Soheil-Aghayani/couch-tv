@@ -50,6 +50,12 @@
     <string name="default_browser_choose">Choose Saturn</string>
     <string name="default_browser_current">Saturn is default</string>
     <string name="default_browser_settings_unavailable">Android could not open default app settings.</string>
+    <string name="keyboard_setup_title">TV keyboard</string>
+    <string name="keyboard_setup_action">Setup</string>
+    <string name="keyboard_setup_message">Install Persian Keyboard from the Couch TV download page. Then turn it on and choose it as the current keyboard in your TV’s keyboard settings. Android asks you to approve this; Saturn can’t change the keyboard by itself.</string>
+    <string name="keyboard_setup_download">Get keyboard</string>
+    <string name="keyboard_setup_open_settings">Open keyboard settings</string>
+    <string name="keyboard_setup_settings_unavailable">Android could not open keyboard settings. Open TV Settings and look for Keyboard.</string>
     <string name="settings_section_favorites">Favorites</string>
     <string name="settings_toggle_state">%1$s, %2$s</string>
     <string name="on">On</string>

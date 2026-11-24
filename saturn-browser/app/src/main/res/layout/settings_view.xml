@@ -144,6 +144,18 @@
                 android:id="@+id/settingsDefaultBrowserValue"
                 style="@style/Mrowser.SettingsValue" />
         </LinearLayout>
+        <LinearLayout
+            android:id="@+id/settingsKeyboardSetupRow"
+            style="@style/Widget.Mrowser.SettingsRow">
+
+            <TextView
+                style="@style/Mrowser.SettingsLabel"
+                android:text="@string/keyboard_setup_title" />
+
+            <TextView
+                android:id="@+id/settingsKeyboardSetupValue"
+                style="@style/Mrowser.SettingsValue" />
+        </LinearLayout>
         <TextView
             style="@style/Mrowser.SettingsSection"
             android:text="@string/settings_section_favorites" />

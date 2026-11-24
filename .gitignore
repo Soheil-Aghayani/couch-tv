@@ -64,5 +64,9 @@ xcuserdata/
 *.cer
 *.certSigningRequest
 
+# Persian Keyboard signing credentials; APK signing keys and passwords stay local
+persian-keyboard/keystore/
+saturn-browser/keystore.properties
+
 # the ambient loops as rendered (tv-home/tools/loops/make-loops.mjs); copies go in tv-home/web/backgrounds/
 tv-home/tools/loops/out/

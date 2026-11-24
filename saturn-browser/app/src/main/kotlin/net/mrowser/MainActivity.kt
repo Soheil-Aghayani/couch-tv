@@ -534,6 +534,7 @@ class MainActivity : Activity() {
         )
         settingsView.bind(settings) { adBlocker.list }
         settingsView.bindBrowserDefault(::isSaturnDefaultBrowser, ::requestDefaultBrowser)
+        settingsView.bindKeyboardSetup(::showKeyboardSetup)
         settingsView.bindFavorites(onExport = ::exportFavorites, onImport = ::importFavorites)
         pageErrorView.bind(onRetry = ::retryFromError, onBack = ::backFromError, onHome = ::closeToHome)
         // Focus that drops onto the page while the error screen owns it (the WebView took it back
@@ -1002,6 +1003,28 @@ class MainActivity : Activity() {
             startActivityForResult(request, REQ_BROWSER_ROLE)
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.default_browser_settings_unavailable, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun showKeyboardSetup() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.keyboard_setup_title)
+            .setMessage(R.string.keyboard_setup_message)
+            .setPositiveButton(R.string.keyboard_setup_open_settings) { _, _ -> openKeyboardSettings() }
+            .setNeutralButton(R.string.keyboard_setup_download) { _, _ -> openUrl(KEYBOARD_DOWNLOAD_URL) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun openKeyboardSettings() {
+        try {
+            startActivity(Intent(SystemSettings.ACTION_INPUT_METHOD_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            try {
+                startActivity(Intent(SystemSettings.ACTION_SETTINGS))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(this, R.string.keyboard_setup_settings_unavailable, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -1554,6 +1577,7 @@ class MainActivity : Activity() {
         private const val REQ_STORAGE = 101
         private const val REQ_IMPORT_FAVORITES = 102
         private const val REQ_BROWSER_ROLE = 103
+        private const val KEYBOARD_DOWNLOAD_URL = "https://app.agseyl.ir/couch-tv/#apps"
         private const val OBTAINIUM_ADD_URL = "https://app.agseyl.ir/couch-tv/"
         private const val OBTAINIUM_URL = "https://app.agseyl.ir/couch-tv/"
 

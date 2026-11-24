@@ -33,15 +33,18 @@ class SettingsView @JvmOverloads constructor(
     private val cursorRow: View
     private val listsRow: View
     private val defaultBrowserRow: View
+    private val keyboardSetupRow: View
     private val searchValue: TextView
     private val cursorValue: TextView
     private val listsValue: TextView
     private val defaultBrowserValue: TextView
+    private val keyboardSetupValue: TextView
 
     private var repository: SettingsRepository? = null
     private var blockList: () -> BlockList = { BlockList.EMPTY }
     private var isBrowserDefault: () -> Boolean = { false }
     private var onSetBrowserDefault: () -> Unit = {}
+    private var onSetupKeyboard: () -> Unit = {}
 
     // The file work needs the Activity (permissions, the picker's result), so it lives there.
     private var onExportFavorites: () -> Unit = {}
@@ -59,10 +62,12 @@ class SettingsView @JvmOverloads constructor(
         cursorRow = findViewById(R.id.settingsCursorRow)
         listsRow = findViewById(R.id.settingsListsRow)
         defaultBrowserRow = findViewById(R.id.settingsDefaultBrowserRow)
+        keyboardSetupRow = findViewById(R.id.settingsKeyboardSetupRow)
         searchValue = findViewById(R.id.settingsSearchValue)
         cursorValue = findViewById(R.id.settingsCursorValue)
         listsValue = findViewById(R.id.settingsListsValue)
         defaultBrowserValue = findViewById(R.id.settingsDefaultBrowserValue)
+        keyboardSetupValue = findViewById(R.id.settingsKeyboardSetupValue)
 
         autoOpenRow.setOnClickListener { toggleAutoOpen() }
         frameRateRow.setOnClickListener { toggleMatchFrameRate() }
@@ -74,6 +79,7 @@ class SettingsView @JvmOverloads constructor(
         cursorRow.setOnClickListener { pickCursor() }
         listsRow.setOnClickListener { showLists() }
         defaultBrowserRow.setOnClickListener { onSetBrowserDefault() }
+        keyboardSetupRow.setOnClickListener { onSetupKeyboard() }
         findViewById<View>(R.id.settingsExportRow).setOnClickListener { onExportFavorites() }
         findViewById<View>(R.id.settingsImportRow).setOnClickListener { onImportFavorites() }
     }
@@ -92,6 +98,10 @@ class SettingsView @JvmOverloads constructor(
     fun bindBrowserDefault(isDefault: () -> Boolean, onRequest: () -> Unit) {
         isBrowserDefault = isDefault
         onSetBrowserDefault = onRequest
+    }
+
+    fun bindKeyboardSetup(onSetup: () -> Unit) {
+        onSetupKeyboard = onSetup
     }
 
     fun refreshIfVisible() {
@@ -132,6 +142,12 @@ class SettingsView @JvmOverloads constructor(
             R.string.settings_toggle_state,
             context.getString(R.string.default_browser_title),
             context.getString(browserState)
+        )
+        keyboardSetupValue.setText(R.string.keyboard_setup_action)
+        keyboardSetupRow.contentDescription = context.getString(
+            R.string.settings_toggle_state,
+            context.getString(R.string.keyboard_setup_title),
+            context.getString(R.string.keyboard_setup_action)
         )
     }
 
