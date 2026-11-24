@@ -17,16 +17,17 @@
   {
     "id": "persian-keyboard",
     "name": "Persian Keyboard · English + Persian",
-    "version": "1.0.0",
-    "description": "English and Persian TV keyboard. Approve the Android install, then enable it in the TV keyboard settings.",
-    "filename": "persian-keyboard-1.0.0.apk",
-    "local_apk": "dist/upstream-apks/persian-keyboard-1.0.0.apk",
+    "version": "1.0.1",
+    "description": "English and Persian TV keyboard with the new Keyboard icon. Approve the Android install, then enable it in the TV keyboard settings.",
+    "filename": "persian-keyboard-1.0.1.apk",
+    "local_apk": "dist/upstream-apks/persian-keyboard-1.0.1.apk",
     "source": "https://github.com/LeanKeyboardF/LeanKeyboardF/releases/tag/v1.0.0",
     "license": "MIT",
     "license_file": "lean-keyboardf-MIT.txt",
-    "sha256": "2a5296b1b1acc297267eee0b8aad439a0ad9b346e41fc0c6c0e080359c819597",
-    "size": 2627271,
-    "recommended": true
+    "sha256": "4ae6075fa56fc36c4502f255b774c8ace297c6958cafb5034457815ef935af0c",
+    "size": 2819157,
+    "recommended": true,
+    "asset_url": "https://app.agseyl.ir/couch-tv/releases/persian-keyboard-1.0.1.apk"
   },
   {
     "id": "aurora-store",
