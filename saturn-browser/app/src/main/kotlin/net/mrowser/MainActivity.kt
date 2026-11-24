@@ -644,7 +644,10 @@ class MainActivity : Activity() {
             }
             crashed != null -> showHome()
             link != null -> openUrl(link)
-            else -> showHome()
+            else -> {
+                showHome()
+                showFirstRunSetupIfNeeded()
+            }
         }
     }
 
@@ -969,10 +972,41 @@ class MainActivity : Activity() {
         refreshDownloadChip()
     }
 
-    private fun showSettings() {
+    private fun showSettings(focusSetup: Boolean = false) {
         hideAllOverlays()
-        settingsView.show()
+        settingsView.show(focusSetup)
         refreshDownloadChip()
+    }
+
+    /** A one-time path to the two Android-controlled choices most people want on a TV browser. */
+    private fun showFirstRunSetupIfNeeded() {
+        if (intent?.action != Intent.ACTION_MAIN) return
+        val setup = getSharedPreferences(SETUP_PREFERENCES, MODE_PRIVATE)
+        if (setup.getBoolean(KEY_FIRST_RUN_SETUP_SEEN, false)) return
+
+        setup.edit().putBoolean(KEY_FIRST_RUN_SETUP_SEEN, true).apply()
+        if (isSaturnDefaultBrowser() && keyboardSetupState() == KeyboardSetupState.READY) return
+
+        layout.post {
+            if (isFinishing || isDestroyed || homeView.visibility != View.VISIBLE) return@post
+            var openSetup = false
+            val dialog = AlertDialog.Builder(this)
+                .setTitle(R.string.first_run_setup_title)
+                .setMessage(R.string.first_run_setup_message)
+                .setPositiveButton(R.string.first_run_setup_now, null)
+                .setNegativeButton(R.string.first_run_setup_later, null)
+                .create()
+            dialog.setOnShowListener {
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                    openSetup = true
+                    dialog.dismiss()
+                }
+            }
+            dialog.setOnDismissListener {
+                if (openSetup) layout.post { showSettings(focusSetup = true) }
+            }
+            dialog.show()
+        }
     }
 
     private fun isSaturnDefaultBrowser(): Boolean {
@@ -1615,6 +1649,8 @@ class MainActivity : Activity() {
         private const val REQ_BROWSER_ROLE = 103
         private const val KEYBOARD_PACKAGE = "app.agseyl.persiankeyboard"
         private const val KEYBOARD_DOWNLOAD_URL = "https://app.agseyl.ir/couch-tv/#apps"
+        private const val SETUP_PREFERENCES = "saturn_setup"
+        private const val KEY_FIRST_RUN_SETUP_SEEN = "first_run_setup_seen"
         private const val OBTAINIUM_ADD_URL = "https://app.agseyl.ir/couch-tv/"
         private const val OBTAINIUM_URL = "https://app.agseyl.ir/couch-tv/"
 

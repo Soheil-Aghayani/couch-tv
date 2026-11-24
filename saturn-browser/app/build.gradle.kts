@@ -20,8 +20,8 @@ android {
         applicationId = "app.agseyl.saturnbrowser"
         minSdk = 23
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     signingConfigs {

@@ -1,3 +1,9 @@
+# Saturn Browser 1.0.4
+
+- First launch offers one clear setup path for the default browser and Persian Keyboard.
+- The setup opens the matching rows in Settings and puts the remote focus on the first step.
+- Android still asks before changing the default browser or keyboard.
+
 # Saturn Browser 1.0.3
 
 - TV keyboard setup now shows whether Persian Keyboard needs installation, activation, selection, or is ready.

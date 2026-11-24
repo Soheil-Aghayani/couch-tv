@@ -2,17 +2,17 @@
   {
     "id": "saturn-browser",
     "name": "Saturn Browser",
-    "version": "1.0.3",
-    "description": "TV-remote-friendly browser with the supplied Saturn PNG icon and step-by-step Persian Keyboard setup. Android confirms any default-browser or keyboard change.",
-    "filename": "saturn-browser-1.0.3.apk",
-    "local_apk": "dist/upstream-apks/saturn-browser-1.0.3.apk",
+    "version": "1.0.4",
+    "description": "TV-remote-friendly browser with the supplied Saturn PNG icon and a first-launch guide to default-browser and Persian Keyboard setup. Android confirms each change.",
+    "filename": "saturn-browser-1.0.4.apk",
+    "local_apk": "dist/upstream-apks/saturn-browser-1.0.4.apk",
     "source": "https://github.com/m-salehi-v/mrowser/releases/tag/v1.5.0",
     "license": "MIT",
     "license_file": "mrowser-MIT.txt",
-    "sha256": "854a15be0ffaeb4fc220cac5b18485fddffc5c19a072c9b41b297e73cfad28e0",
-    "size": 5203591,
+    "sha256": "99a20d3fda894e6325c6249f8dae52104682cf2d6d557abe3599240aeba6b20b",
+    "size": 5206723,
     "recommended": true,
-    "asset_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.3.apk"
+    "asset_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.4.apk"
   },
   {
     "id": "persian-keyboard",

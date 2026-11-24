@@ -17,6 +17,8 @@ Release builds require a private signing keystore and `keystore.properties` (ign
 
 The app does not bypass DRM or guarantee access to any broadcaster. It plays only streams that the page itself exposes to the browser.
 
+On first launch, Saturn offers a short setup path to its Android default-browser and Persian Keyboard settings. This is optional and can be opened again from Settings; Android requires the user to approve both choices.
+
 To make Saturn the default browser, open **Settings → Browsing → Default browser**. Android
 shows its own confirmation screen, and Saturn becomes the default only if the user chooses it.
 

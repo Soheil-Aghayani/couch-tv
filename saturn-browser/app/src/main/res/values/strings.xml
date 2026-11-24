@@ -50,6 +50,10 @@
     <string name="default_browser_choose">Choose Saturn</string>
     <string name="default_browser_current">Saturn is default</string>
     <string name="default_browser_settings_unavailable">Android could not open default app settings.</string>
+    <string name="first_run_setup_title">Set up Saturn Browser</string>
+    <string name="first_run_setup_message">Make Saturn your default browser and set up Persian Keyboard for easier typing. Android will ask you before making either change. You can do this now or later in Settings.</string>
+    <string name="first_run_setup_now">Set up now</string>
+    <string name="first_run_setup_later">Later</string>
     <string name="keyboard_setup_title">TV keyboard</string>
     <string name="keyboard_setup_install">Install</string>
     <string name="keyboard_setup_enable">Turn on</string>

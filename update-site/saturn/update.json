@@ -1,12 +1,12 @@
 {
-  "tag_name": "v1.0.3",
-  "html_url": "https://github.com/m-salehi-v/mrowser/releases/tag/v1.5.0",
-  "body": "TV-remote-friendly browser with the supplied Saturn PNG icon and step-by-step Persian Keyboard setup. Android confirms any default-browser or keyboard change.",
+  "tag_name": "v1.0.4",
+  "html_url": "https://app.agseyl.ir/couch-tv/#apps",
+  "body": "First launch now guides you to set Saturn as the default browser and prepare Persian Keyboard. Android confirms each change.",
   "assets": [
     {
-      "name": "saturn-browser-1.0.3.apk",
-      "browser_download_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.3.apk",
-      "size": 5203591
+      "name": "saturn-browser-1.0.4.apk",
+      "browser_download_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.4.apk",
+      "size": 5206723
     }
   ]
 }

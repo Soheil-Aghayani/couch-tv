@@ -6,6 +6,7 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import java.text.NumberFormat
 import net.mrowser.R
@@ -32,6 +33,7 @@ class SettingsView @JvmOverloads constructor(
     private val searchRow: View
     private val cursorRow: View
     private val listsRow: View
+    private val settingsScroll: ScrollView
     private val defaultBrowserRow: View
     private val keyboardSetupRow: View
     private val searchValue: TextView
@@ -62,6 +64,7 @@ class SettingsView @JvmOverloads constructor(
         searchRow = findViewById(R.id.settingsSearchRow)
         cursorRow = findViewById(R.id.settingsCursorRow)
         listsRow = findViewById(R.id.settingsListsRow)
+        settingsScroll = findViewById(R.id.settingsScroll)
         defaultBrowserRow = findViewById(R.id.settingsDefaultBrowserRow)
         keyboardSetupRow = findViewById(R.id.settingsKeyboardSetupRow)
         searchValue = findViewById(R.id.settingsSearchValue)
@@ -110,12 +113,21 @@ class SettingsView @JvmOverloads constructor(
         if (visibility == View.VISIBLE) render()
     }
 
-    fun show() {
+    fun show(focusSetup: Boolean = false) {
         visibility = View.VISIBLE
         render()
         // Post: a synchronous requestFocus right after VISIBLE can fail before the layout
         // pass, leaving nothing focused (matches HomeView/HistoryView).
-        post { restoreFocus() }
+        post {
+            if (focusSetup) {
+                // This row is below the initial viewport. Bring the browser and keyboard
+                // setup controls into view before asking Android to give the row D-pad focus.
+                settingsScroll.scrollTo(0, defaultBrowserRow.top)
+                defaultBrowserRow.requestFocus()
+            } else {
+                restoreFocus()
+            }
+        }
     }
 
     fun hide() {
