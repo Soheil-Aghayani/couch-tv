@@ -44,6 +44,7 @@ class SettingsView @JvmOverloads constructor(
     private var blockList: () -> BlockList = { BlockList.EMPTY }
     private var isBrowserDefault: () -> Boolean = { false }
     private var onSetBrowserDefault: () -> Unit = {}
+    private var keyboardSetupLabel: () -> Int = { R.string.keyboard_setup_install }
     private var onSetupKeyboard: () -> Unit = {}
 
     // The file work needs the Activity (permissions, the picker's result), so it lives there.
@@ -100,7 +101,8 @@ class SettingsView @JvmOverloads constructor(
         onSetBrowserDefault = onRequest
     }
 
-    fun bindKeyboardSetup(onSetup: () -> Unit) {
+    fun bindKeyboardSetup(label: () -> Int, onSetup: () -> Unit) {
+        keyboardSetupLabel = label
         onSetupKeyboard = onSetup
     }
 
@@ -143,11 +145,12 @@ class SettingsView @JvmOverloads constructor(
             context.getString(R.string.default_browser_title),
             context.getString(browserState)
         )
-        keyboardSetupValue.setText(R.string.keyboard_setup_action)
+        val keyboardStatus = keyboardSetupLabel()
+        keyboardSetupValue.setText(keyboardStatus)
         keyboardSetupRow.contentDescription = context.getString(
             R.string.settings_toggle_state,
             context.getString(R.string.keyboard_setup_title),
-            context.getString(R.string.keyboard_setup_action)
+            context.getString(keyboardStatus)
         )
     }
 

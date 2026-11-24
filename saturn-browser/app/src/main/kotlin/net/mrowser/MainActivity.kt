@@ -24,6 +24,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.MimeTypeMap
 import android.webkit.ServiceWorkerClient
@@ -534,7 +535,7 @@ class MainActivity : Activity() {
         )
         settingsView.bind(settings) { adBlocker.list }
         settingsView.bindBrowserDefault(::isSaturnDefaultBrowser, ::requestDefaultBrowser)
-        settingsView.bindKeyboardSetup(::showKeyboardSetup)
+        settingsView.bindKeyboardSetup(::keyboardSetupLabel, ::showKeyboardSetup)
         settingsView.bindFavorites(onExport = ::exportFavorites, onImport = ::importFavorites)
         pageErrorView.bind(onRetry = ::retryFromError, onBack = ::backFromError, onHome = ::closeToHome)
         // Focus that drops onto the page while the error screen owns it (the WebView took it back
@@ -1006,14 +1007,49 @@ class MainActivity : Activity() {
         }
     }
 
+    private enum class KeyboardSetupState { NOT_INSTALLED, NEEDS_ENABLE, NEEDS_SELECTION, READY }
+
+    private fun keyboardSetupState(): KeyboardSetupState {
+        val inputMethods = getSystemService(InputMethodManager::class.java)
+            ?: return KeyboardSetupState.NOT_INSTALLED
+        val keyboard = inputMethods.inputMethodList.firstOrNull { it.packageName == KEYBOARD_PACKAGE }
+            ?: return KeyboardSetupState.NOT_INSTALLED
+        if (inputMethods.enabledInputMethodList.none { it.packageName == keyboard.packageName }) {
+            return KeyboardSetupState.NEEDS_ENABLE
+        }
+        val selected = SystemSettings.Secure.getString(contentResolver, SystemSettings.Secure.DEFAULT_INPUT_METHOD)
+        val selectedPackage = android.content.ComponentName.unflattenFromString(selected)?.packageName
+        return if (selectedPackage == keyboard.packageName) KeyboardSetupState.READY
+        else KeyboardSetupState.NEEDS_SELECTION
+    }
+
+    private fun keyboardSetupLabel(): Int = when (keyboardSetupState()) {
+        KeyboardSetupState.NOT_INSTALLED -> R.string.keyboard_setup_install
+        KeyboardSetupState.NEEDS_ENABLE -> R.string.keyboard_setup_enable
+        KeyboardSetupState.NEEDS_SELECTION -> R.string.keyboard_setup_select
+        KeyboardSetupState.READY -> R.string.keyboard_setup_ready
+    }
+
     private fun showKeyboardSetup() {
-        AlertDialog.Builder(this)
+        val state = keyboardSetupState()
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.keyboard_setup_title)
-            .setMessage(R.string.keyboard_setup_message)
-            .setPositiveButton(R.string.keyboard_setup_open_settings) { _, _ -> openKeyboardSettings() }
-            .setNeutralButton(R.string.keyboard_setup_download) { _, _ -> openUrl(KEYBOARD_DOWNLOAD_URL) }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+            .setMessage(when (state) {
+                KeyboardSetupState.NOT_INSTALLED -> R.string.keyboard_setup_install_message
+                KeyboardSetupState.NEEDS_ENABLE -> R.string.keyboard_setup_enable_message
+                KeyboardSetupState.NEEDS_SELECTION -> R.string.keyboard_setup_select_message
+                KeyboardSetupState.READY -> R.string.keyboard_setup_ready_message
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+        when (state) {
+            KeyboardSetupState.NOT_INSTALLED -> dialog.setPositiveButton(R.string.keyboard_setup_download) { _, _ ->
+                openUrl(KEYBOARD_DOWNLOAD_URL)
+            }
+            KeyboardSetupState.NEEDS_ENABLE, KeyboardSetupState.NEEDS_SELECTION ->
+                dialog.setPositiveButton(R.string.keyboard_setup_open_settings) { _, _ -> openKeyboardSettings() }
+            KeyboardSetupState.READY -> dialog.setPositiveButton(android.R.string.ok, null)
+        }
+        dialog.show()
     }
 
     private fun openKeyboardSettings() {
@@ -1577,6 +1613,7 @@ class MainActivity : Activity() {
         private const val REQ_STORAGE = 101
         private const val REQ_IMPORT_FAVORITES = 102
         private const val REQ_BROWSER_ROLE = 103
+        private const val KEYBOARD_PACKAGE = "app.agseyl.persiankeyboard"
         private const val KEYBOARD_DOWNLOAD_URL = "https://app.agseyl.ir/couch-tv/#apps"
         private const val OBTAINIUM_ADD_URL = "https://app.agseyl.ir/couch-tv/"
         private const val OBTAINIUM_URL = "https://app.agseyl.ir/couch-tv/"
