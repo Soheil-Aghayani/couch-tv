@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a10">
+  <meta name="description" content="Download Couch TV, a free, open-source home screen for Android TV, plus optional apps for your TV.">
+  <title>Couch TV | A calmer home for your TV</title>
+  <style>
+    @font-face {
+      font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap;
+      src: url("media/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #080a10;
+      --panel: #11141c;
+      --panel-raised: #171b25;
+      --line: #292e3a;
+      --ink: #f4f5f8;
+      --muted: #a6adbb;
+      --soft: #717989;
+      --accent: #cbd6ff;
+      --accent-ink: #0c1221;
+      font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px; margin: 0;
+      background: radial-gradient(ellipse at 72% -8%, #222942 0, transparent 38%), var(--bg);
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #a9baff; outline-offset: 4px; border-radius: 8px; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 12px 16px; background: white; color: #111; border-radius: 10px; }
+    .skip:focus { top: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 82px; gap: 24px; border-bottom: 1px solid rgb(255 255 255 / 7%); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; letter-spacing: -.025em; }
+    .brand-mark { width: 38px; height: 38px; display: block; object-fit: cover; border-radius: 12px; }
+    .brand small { display: block; margin-top: -3px; color: var(--soft); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--ink); }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border-radius: 13px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 720; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+    .button:hover { background: #fff; transform: translateY(-1px); }
+    .button.secondary { background: #1b202b; color: var(--ink); border: 1px solid #3a414f; }
+    .button.secondary:hover { background: #252b37; }
+    .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(38px, 7vw, 88px); padding: 76px 0 82px; }
+    .eyebrow, .kicker { color: #aebcff; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 620px; margin: 18px 0 18px; font-size: clamp(2.6rem, 5vw, 4.55rem); line-height: 1.02; letter-spacing: -.06em; font-weight: 640; }
+    .lede { max-width: 510px; margin: 0; color: #b1b7c4; font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .release-meta { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--soft); font-size: 13px; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: #92a8ff; }
+    .install-note { max-width: 475px; min-height: 24px; margin: 12px 0 0; color: var(--soft); font-size: 13px; }
+    .tv-preview { position: relative; padding: 10px; border: 1px solid #454b5b; border-radius: 23px; background: linear-gradient(145deg, #272c38, #0c0e13 60%); box-shadow: 0 35px 90px rgb(0 0 0 / 50%), 0 0 0 1px rgb(255 255 255 / 3%) inset; transform: perspective(1000px) rotateY(-4deg) rotateX(1deg); }
+    .screen { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 15px; background: #101521; isolation: isolate; }
+    .screen::before { content: ""; display: block; padding-top: 56.25%; }
+    .screen-photo, .screen-foreground, .screen-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .screen-photo { z-index: -3; object-fit: cover; }
+    .screen-shade { z-index: -2; background: linear-gradient(180deg, rgb(4 8 17 / 40%), transparent 42%, rgb(4 8 17 / 77%)); }
+    .screen-foreground { z-index: 1; object-fit: cover; object-position: center bottom; pointer-events: none; }
+    .screen-status { position: absolute; inset: 8% 7% auto; display: flex; justify-content: space-between; align-items: center; color: #f7f8fb; font-size: clamp(8px, 1.1vw, 13px); text-shadow: 0 1px 8px #000; }
+    .status-pill { padding: 5px 9px; border-radius: 99px; background: rgb(255 255 255 / 15%); border: 1px solid rgb(255 255 255 / 24%); backdrop-filter: blur(12px); }
+    .screen-clock { position: absolute; z-index: 0; top: 18%; left: 0; width: 100%; color: white; text-align: center; font-size: clamp(54px, 10vw, 120px); line-height: .92; font-weight: 300; letter-spacing: -.065em; text-shadow: 0 3px 24px rgb(0 0 0 / 55%); }
+    .screen-date { display: block; margin-bottom: 9px; font-size: .11em; font-weight: 550; letter-spacing: .16em; text-transform: uppercase; }
+    .screen-apps { position: absolute; z-index: 2; left: 7%; right: 7%; bottom: 8%; display: flex; gap: 8px; }
+    .screen-app { flex: 1; min-width: 0; padding: 9px 8px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 9px; background: rgb(18 22 30 / 77%); color: #f1f2f7; font-size: clamp(7px, .85vw, 11px); text-align: center; backdrop-filter: blur(12px); }
+    .preview-caption { margin: 14px 4px 2px; color: #858d9e; font-size: 11px; text-align: right; }
+    .section { padding: 68px 0; border-top: 1px solid rgb(255 255 255 / 8%); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    h2 { margin: 8px 0 0; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 620; }
+    .section-intro { max-width: 550px; margin: 10px 0 0; color: var(--muted); }
+    .setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .setup-card { display: flex; flex-direction: column; min-height: 286px; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, #171c28, #10131a 74%); }
+    .setup-card.featured { background: radial-gradient(ellipse at 88% 0, rgb(122 145 255 / 16%), transparent 48%), linear-gradient(145deg, #191e2c, #10131a 74%); border-color: #3b4561; }
+    .setup-label { margin: 0; color: #aebcff; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .setup-card h3, .home-key-callout h3 { margin: 11px 0 10px; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 620; }
+    .setup-card > p:not(.setup-label) { margin: 0; color: var(--muted); font-size: 14px; }
+    .setup-card .button { align-self: flex-start; margin-top: 22px; }
+    .setup-footnote { margin: 14px 0 0; color: var(--soft); font-size: 12px; }
+    .home-key-callout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; margin-top: 14px; padding: clamp(22px, 3vw, 30px); border: 1px solid #303747; border-radius: 22px; background: #0e1118; }
+    .home-key-callout h3 { max-width: 420px; margin-bottom: 0; }
+    .home-key-copy > p { margin: 0; color: #c1c6d1; font-size: 14px; }
+    .home-key-steps { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: home-step; }
+    .home-key-steps li { display: grid; grid-template-columns: 25px minmax(0, 1fr); align-items: start; gap: 9px; color: var(--muted); font-size: 13px; counter-increment: home-step; }
+    .home-key-steps li > span { min-width: 0; }
+    .home-key-steps li::before { content: counter(home-step); display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid #424b60; border-radius: 50%; color: #dce3ff; font-size: 11px; font-weight: 700; }
+    .home-key-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+    .home-key-actions .button { min-height: 42px; padding-inline: 15px; }
+    .home-key-actions a:not(.button) { color: #bdc8fa; font-size: 13px; text-decoration: none; }
+    .home-key-actions a:not(.button):hover { color: white; text-decoration: underline; }
+    .news-card { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 30px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(140deg, #171c28, #10131a 72%); }
+    .news-version { display: inline-flex; align-items: center; gap: 8px; color: #dce3ff; font-size: 13px; font-weight: 650; }
+    .news-version::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9eafff; }
+    .news-title { margin: 13px 0 8px; font-size: 1.32rem; line-height: 1.25; letter-spacing: -.025em; }
+    .news-summary { max-width: 360px; margin: 0; color: var(--muted); font-size: 14px; }
+    .news-list { display: grid; gap: 13px; align-content: center; list-style: none; }
+    .news-list li { position: relative; padding-left: 25px; color: #d6d9e0; }
+    .news-list li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 5px; border-left: 2px solid #aabaff; border-bottom: 2px solid #aabaff; transform: rotate(-45deg); }
+    .news-empty { color: var(--muted); }
+    .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .app-card { display: flex; flex-direction: column; min-height: 245px; padding: 21px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(150deg, var(--panel-raised), var(--panel) 70%); }
+    .app-top { display: flex; align-items: center; gap: 13px; }
+    .app-icon { width: 44px; height: 44px; display: block; flex: none; object-fit: cover; border-radius: 13px; background: #252c3e; }
+    .app-card h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+    .app-card .meta { margin: 4px 0 0; color: var(--soft); font-size: 12px; }
+    .recommended-tag { display: inline-flex; width: fit-content; margin-top: 8px; padding: 4px 9px; border-radius: 999px; color: #c9f0df; background: rgba(80, 187, 145, .15); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+    .app-card .description { flex: 1; margin: 17px 0 20px; color: #b0b6c2; font-size: 14px; }
+    .app-links { display: grid; gap: 9px; }
+    .app-card .button { width: 100%; min-height: 46px; }
+    .app-link { display: inline-flex; align-items: center; min-height: 36px; color: #b7c3ff; font-size: 13px; text-decoration: none; }
+    .app-link:hover { color: white; text-decoration: underline; }
+    .privacy-note { margin: 18px 0 0; color: var(--soft); font-size: 13px; }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 26px 0 38px; border-top: 1px solid rgb(255 255 255 / 8%); color: var(--soft); font-size: 13px; }
+    footer a { color: #bdc8fa; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; padding-top: 54px; }
+      .hero-copy { max-width: 680px; }
+      .tv-preview { width: min(100%, 760px); justify-self: center; transform: none; }
+      .setup-grid, .home-key-callout { grid-template-columns: 1fr; }
+      .setup-card { min-height: 250px; }
+      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1180px); }
+      .topbar { min-height: 72px; }
+      nav { gap: 14px; }
+      nav a { font-size: 13px; }
+      nav .button { min-height: 42px; padding-inline: 12px; font-size: 12px; }
+      .topbar nav a:first-child { display: none; }
+      .hero { padding: 44px 0 52px; }
+      h1 { font-size: clamp(2.55rem, 12vw, 3.4rem); }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .section { padding: 52px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .news-card { grid-template-columns: 1fr; gap: 22px; }
+      .catalog { grid-template-columns: 1fr; }
+      .app-card { min-height: 0; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Couch TV home">
+        <img class="brand-mark" src="media/app-icons/couch-tv-home.png" alt="">
+        <span>Couch TV<small>for Android TV</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#setup">Setup</a>
+        <a href="#whats-new">What’s new</a>
+        <a href="#apps">TV apps</a>
+        <a class="button" href="#download">Get Couch TV</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A better place to start watching</p>
+          <h1 id="hero-title">Your TV, ready for the evening.</h1>
+          <p class="lede">Couch TV is a remote-friendly home screen that brings your TV apps and recent shows into one calm, full-screen view.</p>
+          <div class="hero-actions" id="download">
+            <a class="button" id="download-button" href="releases/couch-tv-home.apk" aria-label="Download the Couch TV home screen app">
+              <span id="download-label">Download the home app</span>
+            </a>
+            <a class="button secondary" href="https://github.com/Seagey/couch-tv">View the source</a>
+          </div>
+          <div class="release-meta"><span class="dot" aria-hidden="true"></span><span id="version">Current release</span><span aria-hidden="true">·</span><span>Free and open source</span></div>
+          <p class="install-note" id="download-note">For Sony or Google TV’s Home button, use the Home button steps below.</p>
+        </div>
+
+        <div>
+          <div class="tv-preview" role="img" aria-label="Couch TV preview: a glass clock appears in front of a snowy mountain scene, above a row of TV apps.">
+            <div class="screen">
+              <img class="screen-photo" src="media/scene-winter.jpg" srcset="media/scene-winter.jpg 1x, media/scene-winter@2x.jpg 2x" alt="" fetchpriority="high">
+              <div class="screen-shade" aria-hidden="true"></div>
+              <div class="screen-status" aria-hidden="true"><span>HOME</span><span class="status-pill">Sleep&nbsp;&nbsp; Look&nbsp;&nbsp; Input</span></div>
+              <div class="screen-clock" aria-hidden="true"><span class="screen-date">Winter scene</span>20:48</div>
+              <img class="screen-foreground" src="media/scene-winter-fg.webp" srcset="media/scene-winter-fg.webp 1x, media/scene-winter-fg@2x.webp 2x" alt="" loading="lazy">
+              <div class="screen-apps" aria-hidden="true"><span class="screen-app">Netflix</span><span class="screen-app">YouTube</span><span class="screen-app">Prime Video</span><span class="screen-app">More apps</span></div>
+            </div>
+          </div>
+          <p class="preview-caption">A winter scene, with the mountains layered over the glass clock.</p>
+        </div>
+      </section>
+
+      <section class="section" id="setup" aria-labelledby="setup-heading">
+        <div class="section-heading">
+          <div><p class="kicker">Choose your setup</p><h2 id="setup-heading">One home, two ways to run it.</h2></div>
+          <p class="section-intro">Pick the version that fits your TV. Neither setup turns off the TV’s original home screen.</p>
+        </div>
+        <div class="setup-grid">
+          <article class="setup-card">
+            <p class="setup-label">Options A + B · TV home</p>
+            <h3>Use Couch TV as the home screen</h3>
+            <p>Install the home app for a cleaner start screen, seasonal scenes and your installed apps. Option B adds a phone remote through a computer that stays on.</p>
+            <a class="button" href="releases/couch-tv-home.apk" aria-label="Download the Couch TV home screen app">
+              <span>Download the home app</span>
+            </a>
+            <p class="setup-footnote">On Sony and Google TV, follow the one-time computer setup so Home returns to Couch TV.</p>
+          </article>
+          <article class="setup-card featured">
+            <p class="setup-label">Option C · Runs on the TV</p>
+            <h3>Keep the phone remote on the TV</h3>
+            <p>The TV runs Couch TV’s home and serves the phone remote itself. A computer helps with first-time setup, then can be switched off.</p>
+            <a class="button" href="https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-ontv.apk" aria-label="Download Couch TV Option C from the latest release">
+              <span>Download Option C</span>
+            </a>
+            <p class="setup-footnote">For Sony or Google TV’s Home button, see the Home button steps below.</p>
+          </article>
+        </div>
+        <aside class="home-key-callout" id="home-button" aria-labelledby="home-button-heading">
+          <div>
+            <p class="setup-label">Sony + Google TV</p>
+            <h3 id="home-button-heading">Make the remote’s Home button open Couch TV</h3>
+          </div>
+          <div class="home-key-copy">
+            <p>Google TV may keep its own launcher when you press Home. Couch TV can return to the front while leaving Google TV installed and enabled.</p>
+            <ol class="home-key-steps">
+              <li><span>From a computer, install the latest <strong>couch-tv-ontv-watch.apk</strong> over Option C once.</span></li>
+              <li><span>On the TV, turn on <strong>Couch TV home watch</strong> in Settings → Accessibility.</span></li>
+              <li><span>In Couch TV, choose <strong>Use as home screen</strong>. Press Home to check it.</span></li>
+            </ol>
+            <p class="setup-footnote">The TV’s original home stays on. It may appear briefly before Couch TV returns. The computer is not needed after setup.</p>
+            <div class="home-key-actions">
+              <a class="button secondary" href="https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-ontv-watch.apk" aria-label="Download the Couch TV Home button watch build">Get the Home button build</a>
+              <a href="https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md#use-it-as-the-home-screen-optional">See the full setup guide</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="whats-new" aria-labelledby="news-heading">
+        <div class="section-heading">
+          <div><p class="kicker">Release notes</p><h2 id="news-heading">What’s new</h2></div>
+          <p class="section-intro">Release notes for the TV home app above. Option C links to its own release.</p>
+        </div>
+        <article class="news-card" id="news-card" aria-live="polite">
+          <div><span class="news-version" id="news-version">Current release</span><h3 class="news-title" id="news-title">Couch TV 0.12.7</h3><p class="news-summary" id="news-summary">A clearer, more consistent TV home with smoother navigation.</p></div>
+          <ul class="news-list" id="news-items"><li>Persian Solar Hijri seasonal scenes and household profiles without a fixed count limit.</li><li>Assign installed apps to shortcut buttons on a drawing of the Sony remote.</li><li>Guided Persian keyboard setup, a TV browser and Aurora Store downloads.</li></ul>
+        </article>
+      </section>
+
+      <section class="section" id="apps" aria-labelledby="apps-heading">
+        <div class="section-heading">
+          <div><p class="kicker">Optional downloads</p><h2 id="apps-heading">More apps for your TV</h2></div>
+          <p class="section-intro">Saturn Browser and Persian Keyboard are recommended during Couch TV setup. Android asks you to confirm each install; Aurora Store is also available.</p>
+        </div>
+        <div class="catalog" id="apps-list" aria-live="polite">
+          <p class="news-empty">Loading optional apps…</p>
+        </div>
+        <p class="privacy-note">Each optional app links to its source and license. Aurora Store uses Google Play’s servers; see its card for details.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© Couch TV · Open source under the MIT License</span>
+      <div class="footer-links"><a href="https://github.com/Seagey/couch-tv">Source code</a><a href="https://github.com/Seagey/couch-tv/releases">Release history</a><a href="https://github.com/Seagey/couch-tv/blob/main/LICENSE">License</a></div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var icons = {
+        "saturn-browser": "media/app-icons/saturn-browser.png",
+        "persian-keyboard": "media/app-icons/persian-keyboard.png",
+        "aurora-store": "media/app-icons/aurora-store.png",
+        couchTv: "media/app-icons/couch-tv-home.png"
+      };
+      function make(tag, cls, value) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (value != null) el.textContent = value;
+        return el;
+      }
+      function showNews(note, currentVersion) {
+        if (!note || note.version !== currentVersion || !Array.isArray(note.highlights)) return;
+        document.getElementById('news-version').textContent = 'Version ' + note.version;
+        document.getElementById('news-title').textContent = note.title || ('Couch TV ' + note.version);
+        document.getElementById('news-summary').textContent = note.summary || '';
+        var list = document.getElementById('news-items');
+        list.replaceChildren();
+        note.highlights.forEach(function (text) { list.appendChild(make('li', '', text)); });
+      }
+      fetch('update.json', { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('update feed unavailable');
+        return response.json();
+      }).then(function (data) {
+        document.getElementById('version').textContent = 'Version ' + data.version;
+        document.getElementById('news-title').textContent = 'Couch TV ' + data.version;
+        document.getElementById('download-label').textContent = 'Download TV home ' + data.version;
+        document.getElementById('download-button').href = data.url;
+        return fetch('news.json', { cache: 'no-store' }).then(function (response) {
+          if (!response.ok) throw new Error('release notes unavailable');
+          return response.json();
+        }).then(function (note) { showNews(note, data.version); });
+      }).catch(function () {
+        document.getElementById('version').textContent = 'Latest version';
+      });
+
+      fetch('apps.json', { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('app list unavailable');
+        return response.json();
+      }).then(function (apps) {
+        var grid = document.getElementById('apps-list');
+        grid.replaceChildren();
+        apps.forEach(function (app) {
+          var card = make('article', 'app-card');
+          var top = make('div', 'app-top');
+          var icon = make('img', 'app-icon');
+          icon.setAttribute('aria-hidden', 'true');
+          icon.alt = '';
+          icon.src = icons[app.id] || icons.couchTv;
+          var heading = document.createElement('div');
+          heading.appendChild(make('h3', '', app.name));
+          heading.appendChild(make('p', 'meta', 'Version ' + app.version + ' · ' + app.license));
+          if (app.recommended) heading.appendChild(make('span', 'recommended-tag', 'Recommended for setup'));
+          top.append(icon, heading);
+          card.appendChild(top);
+          card.appendChild(make('p', 'description', app.description));
+          var links = make('div', 'app-links');
+          var download = make('a', 'button secondary', 'Download APK');
+          download.href = app.url;
+          links.appendChild(download);
+          var source = make('a', 'app-link', 'Source and release notes');
+          source.href = app.source; source.target = '_blank'; source.rel = 'noopener';
+          links.appendChild(source);
+          var license = make('a', 'app-link', 'View license');
+          license.href = app.license_url; license.target = '_blank'; license.rel = 'noopener';
+          links.appendChild(license);
+          card.appendChild(links);
+          grid.appendChild(card);
+        });
+      }).catch(function () {
+        document.getElementById('apps-list').textContent = 'Optional app downloads are temporarily unavailable.';
+      });
+    }());
+  </script>
+</body>
+</html>

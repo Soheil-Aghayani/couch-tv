@@ -1,0 +1,44 @@
+[
+  {
+    "id": "saturn-browser",
+    "name": "Saturn Browser",
+    "version": "1.0.1",
+    "description": "TV-remote-friendly browser with the Saturn PNG icon. Choose it as the default browser from Settings; Android asks before changing the default.",
+    "filename": "saturn-browser-1.0.1.apk",
+    "local_apk": "dist/upstream-apks/saturn-browser-1.0.1.apk",
+    "source": "https://github.com/m-salehi-v/mrowser/releases/tag/v1.5.0",
+    "license": "MIT",
+    "license_file": "mrowser-MIT.txt",
+    "sha256": "d77f3496d016d006b786b5fe82be22a958db61b9ecd5011bed8d6128230474df",
+    "size": 5195701,
+    "recommended": true,
+    "asset_url": "https://app.agseyl.ir/couch-tv/releases/saturn-browser-1.0.1.apk"
+  },
+  {
+    "id": "persian-keyboard",
+    "name": "Persian Keyboard · English + Persian",
+    "version": "1.0.0",
+    "description": "English and Persian TV keyboard. Approve the Android install, then enable it in the TV keyboard settings.",
+    "filename": "persian-keyboard-1.0.0.apk",
+    "local_apk": "dist/upstream-apks/persian-keyboard-1.0.0.apk",
+    "source": "https://github.com/LeanKeyboardF/LeanKeyboardF/releases/tag/v1.0.0",
+    "license": "MIT",
+    "license_file": "lean-keyboardf-MIT.txt",
+    "sha256": "2a5296b1b1acc297267eee0b8aad439a0ad9b346e41fc0c6c0e080359c819597",
+    "size": 2627271,
+    "recommended": true
+  },
+  {
+    "id": "aurora-store",
+    "name": "Aurora Store",
+    "version": "4.8.4",
+    "description": "Free, open-source Google Play client. This F-Droid-signed build uses Google Play servers, which receive device and installed-app details during normal use.",
+    "filename": "aurora-store-fdroid-4.8.4.apk",
+    "asset_url": "https://f-droid.org/repo/com.aurora.store_76.apk",
+    "source": "https://gitlab.com/AuroraOSS/AuroraStore",
+    "license": "GPL-3.0-or-later",
+    "license_file": "aurora-store-GPL-3.0.txt",
+    "sha256": "fd9c75d90d0f4a7c132b9b4a5a2cf1992a45e03b8d8ff988b7dcfbc0db2c4d11",
+    "size": 9360088
+  }
+]
