@@ -9,20 +9,17 @@ rem    build.bat 6.2.0
 rem    build.bat 6.2.0 origin
 rem
 rem  What it does:
-rem   1. On the very first run: generates a real release keystore
-rem      (keystore\release.keystore.jks) with random passwords,
-rem      stored in keystore\keystore.properties next to it.
-rem   2. On every run after that: reuses the same keystore, so all
-rem      builds are signed with the same key.
+rem   1. Reuses the configured key in keystore\keystore.properties.
+rem      If no configuration exists, creates a local release key.
+rem   2. On every run after that: reuses the same key, so updates remain compatible.
 rem   3. Builds a signed release for every flavor: playstore and
 rem      origin. Each flavor produces a "universal" APK plus one
 rem      slimmer APK per CPU architecture (armeabi-v7a, arm64-v8a,
 rem      x86, x86_64) - 5 APKs per flavor, 10 total by default.
 rem   4. Copies every resulting APK into releases\<version>\.
 rem
-rem  keystore\ is tracked so local builds and GitHub Actions reuse the same key.
-rem  Keep a separate backup: losing it prevents signing compatible updates.
-rem  Anyone with repository read access can access the signing key and passwords.
+rem  Keep private keystore files out of Git. Back them up: losing the key
+rem  prevents signing compatible updates.
 rem =============================================================
 
 set VERSION_NAME=%1
@@ -45,8 +42,13 @@ set VERSIONCODE_FILE=%KEYSTORE_DIR%\versioncode.txt
 rem -------------------------------------------------------------
 rem 1. First run: generate a real signing key
 rem -------------------------------------------------------------
-if not exist "%KEYSTORE_FILE%" (
-    echo [build] No release keystore found - generating one now ^(first run^)...
+if not exist "%KEYSTORE_PROPS%" (
+    if exist "%KEYSTORE_FILE%" (
+        echo [build] Keystore exists but keystore.properties is missing.
+        echo [build] Restore the properties file before building; refusing to replace the key.
+        exit /b 1
+    )
+    echo [build] No signing configuration found - generating one now ^(first run^)...
     if not exist "%KEYSTORE_DIR%" mkdir "%KEYSTORE_DIR%"
 
     rem Random passwords via PowerShell (System.Random is not secure enough
@@ -88,7 +90,7 @@ if not exist "%KEYSTORE_FILE%" (
     echo [build] Losing it means you can never sign an update with the
     echo [build] same key again.
 ) else (
-    echo [build] Reusing existing keystore: %KEYSTORE_FILE%
+    echo [build] Reusing signing configuration from keystore.properties.
 )
 
 rem -------------------------------------------------------------

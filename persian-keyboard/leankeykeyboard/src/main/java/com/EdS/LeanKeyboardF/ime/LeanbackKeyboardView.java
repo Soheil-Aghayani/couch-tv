@@ -34,9 +34,9 @@ public class LeanbackKeyboardView extends FrameLayout {
      */
     public static final int ASCII_PERIOD = 47;
     /**
-     * Keys count among which space key spans (important: wrong value will broke navigation)
+     * Logical key slots spanned by the space key; keep in sync with space_key_width.
      */
-    public static final int ASCII_PERIOD_LEN = 5;
+    public static final int ASCII_PERIOD_LEN = 6;
     public static final int ASCII_SPACE = 32;
     private static final boolean DEBUG = false;
     public static final int KEYCODE_CAPS_LOCK = -6;

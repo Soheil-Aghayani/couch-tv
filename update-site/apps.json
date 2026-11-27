@@ -17,17 +17,17 @@
   {
     "id": "persian-keyboard",
     "name": "Persian Keyboard · English + Persian",
-    "version": "1.0.2",
-    "description": "English and Persian TV keyboard with a wide space key and TV-friendly navigation.",
-    "filename": "persian-keyboard-1.0.2.apk",
-    "local_apk": "dist/upstream-apks/persian-keyboard-1.0.2.apk",
+    "version": "1.0.4",
+    "description": "English and Persian TV keyboard with a wider space key and matching remote navigation.",
+    "filename": "persian-keyboard-1.0.4.apk",
+    "local_apk": "dist/upstream-apks/persian-keyboard-1.0.4.apk",
     "source": "https://github.com/LeanKeyboardF/LeanKeyboardF/releases/tag/v1.0.0",
     "license": "MIT",
     "license_file": "lean-keyboardf-MIT.txt",
-    "sha256": "faf37350a896cce5da278dcb58652c5e3a3304ed3aad04a9e572e3e7012865ad",
-    "size": 2819152,
+    "sha256": "13eed867870bc2e5743ef59a2171fe66a1b2a71e772721d46e78392e95a9274d",
+    "size": 2819131,
     "recommended": true,
-    "asset_url": "https://app.agseyl.ir/couch-tv/releases/persian-keyboard-1.0.3.apk"
+    "asset_url": "https://app.agseyl.ir/couch-tv/releases/persian-keyboard-1.0.4.apk"
   },
   {
     "id": "aurora-store",

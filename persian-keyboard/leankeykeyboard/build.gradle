@@ -34,8 +34,8 @@ android {
         applicationId "com.EdS.LeanKeyboardF"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode project.hasProperty('appVersionCode') ? (project.property('appVersionCode') as Integer) : 1
-        versionName project.hasProperty('appVersionName') ? project.property('appVersionName') as String : "1.0.0"
+        versionCode project.hasProperty('appVersionCode') ? (project.property('appVersionCode') as Integer) : 5
+        versionName project.hasProperty('appVersionName') ? project.property('appVersionName') as String : "1.0.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled true
