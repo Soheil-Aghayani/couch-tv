@@ -1,5 +1,11 @@
 # Couch TV static download site
 
+The landing page installs the **official Couch TV app from the upstream GitHub release** as its
+main download. The Agseyl-signed home app is a separate companion build; its `update.json` feed
+and APK must stay on the same host for existing Agseyl installations. Do not replace the Agseyl
+APK or feed with the upstream APK, because Android treats their package IDs and signing keys as
+different apps.
+
 This folder contains the download page, version-matched release notes, high-resolution scene preview,
 and pinned catalog for optional Android TV apps, including the Aurora Store alternative app store.
 Brand and app artwork on the page uses the raster PNG files in `media/app-icons/`; keep the supplied
@@ -48,6 +54,9 @@ that install. Do not publish an Agseyl APK as an update to the official package.
 
 The website is static and needs no account, database, analytics or paid service. The TV update feed
 and APK must remain on the same HTTPS host.
+
+`site.webmanifest` and the favicon/touch icons are PNG-only derivatives of the Couch TV app mark.
+Keep the declared sizes in `index.html` aligned with the actual raster files.
 
 The page also links to **Option C** in the upstream GitHub release. Keep those links separate from
 the Agseyl-signed TV-home APK: `couch-tv-ontv.apk` is the on-TV app, while

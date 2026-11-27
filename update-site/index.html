@@ -4,9 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f5">
-  <meta name="description" content="Download Couch TV, a free, open-source home screen for Android TV, plus optional apps for your TV.">
-  <link rel="icon" type="image/png" sizes="512x512" href="media/app-icons/couch-tv-home.png">
-  <link rel="apple-touch-icon" href="media/app-icons/couch-tv-home.png">
+  <meta name="description" content="Get the official, free Couch TV home screen for Android TV, with optional Saturn Browser and Persian Keyboard downloads.">
+  <link rel="canonical" href="https://app.agseyl.ir/couch-tv/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Couch TV | A calmer home for your TV">
+  <meta property="og:description" content="The official Couch TV home screen, plus optional TV apps from Soheil.">
+  <meta property="og:url" content="https://app.agseyl.ir/couch-tv/">
+  <meta property="og:image" content="https://app.agseyl.ir/couch-tv/media/app-icons/couch-tv-home.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <link rel="icon" type="image/png" sizes="16x16" href="media/site-icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/site-icon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="media/site-icon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="media/site-icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
   <title>Couch TV | A calmer home for your TV</title>
   <style>
     @font-face {
@@ -177,13 +188,13 @@
           <h1 id="hero-title">Your TV, ready for the evening.</h1>
           <p class="lede">Couch TV is a remote-friendly home screen that brings your TV apps and recent shows into one calm, full-screen view.</p>
           <div class="hero-actions" id="download">
-            <a class="button" id="download-button" href="releases/couch-tv-home.apk" aria-label="Download the Couch TV home screen app">
-              <span id="download-label">Download the home app</span>
+            <a class="button" id="download-button" href="https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-home.apk" aria-label="Download the official Couch TV home screen app">
+              <span id="download-label">Download official Couch TV</span>
             </a>
-            <a class="button secondary" href="https://github.com/Seagey/couch-tv">View the source</a>
+            <a class="button secondary" href="#setup">See setup options</a>
           </div>
-          <div class="release-meta"><span class="dot" aria-hidden="true"></span><span id="version">Current release</span><span aria-hidden="true">·</span><span>Free and open source</span></div>
-          <p class="install-note" id="download-note">For Sony or Google TV’s Home button, use the Home button steps below.</p>
+          <div class="release-meta"><span class="dot" aria-hidden="true"></span><span>Official release by Seagey</span><span aria-hidden="true">·</span><span>Free and open source</span></div>
+          <p class="install-note" id="download-note">Agseyl’s separate companion build remains available for existing installs and updates independently.</p>
         </div>
 
         <div>
@@ -208,13 +219,13 @@
         </div>
         <div class="setup-grid">
           <article class="setup-card">
-            <p class="setup-label">Options A + B · TV home</p>
-            <h3>Use Couch TV as the home screen</h3>
+            <p class="setup-label">Options A + B · Official app</p>
+            <h3>Start with Couch TV Home</h3>
             <p>Install the home app for a cleaner start screen, seasonal scenes and your installed apps. Option B adds a phone remote through a computer that stays on.</p>
-            <a class="button" href="releases/couch-tv-home.apk" aria-label="Download the Couch TV home screen app">
-              <span>Download the home app</span>
+            <a class="button" href="https://github.com/Seagey/couch-tv/releases/latest/download/couch-tv-home.apk" aria-label="Download the official Couch TV home screen app">
+              <span>Download official app</span>
             </a>
-            <p class="setup-footnote">On Sony and Google TV, follow the one-time computer setup so Home returns to Couch TV.</p>
+            <p class="setup-footnote">This is the upstream package. Agseyl builds install separately and keep their own update feed.</p>
           </article>
           <article class="setup-card featured">
             <p class="setup-label">Option C · Runs on the TV</p>
@@ -249,19 +260,19 @@
 
       <section class="section" id="whats-new" aria-labelledby="news-heading">
         <div class="section-heading">
-          <div><p class="kicker">Release notes</p><h2 id="news-heading">What’s new</h2></div>
-          <p class="section-intro">Release notes for the TV home app above. Option C links to its own release.</p>
+          <div><p class="kicker">Agseyl companion build</p><h2 id="news-heading">What’s new in the Agseyl build</h2></div>
+          <p class="section-intro">This separate build is for existing Agseyl installs. The official Couch TV app above updates from the upstream project.</p>
         </div>
         <article class="news-card" id="news-card" aria-live="polite">
-          <div><span class="news-version" id="news-version">Current release</span><h3 class="news-title" id="news-title">Couch TV 0.12.7</h3><p class="news-summary" id="news-summary">A clearer, more consistent TV home with smoother navigation.</p></div>
-          <ul class="news-list" id="news-items"><li>Persian Solar Hijri seasonal scenes and household profiles without a fixed count limit.</li><li>Assign installed apps to shortcut buttons on a drawing of the Sony remote.</li><li>Guided Persian keyboard setup, a TV browser and Aurora Store downloads.</li></ul>
+          <div><span class="news-version" id="news-version">Version 0.12.10</span><h3 class="news-title" id="news-title">Faster remote navigation</h3><p class="news-summary" id="news-summary">Moving around the app grid now updates focus without repainting the whole home screen.</p></div>
+          <ul class="news-list" id="news-items"><li>Moving between apps updates only the previous and newly focused tiles.</li><li>The home skips its full-page focus search while the current app tile is focused.</li><li>Opening More apps and moving between home sections keep their existing behavior.</li></ul>
         </article>
       </section>
 
       <section class="section" id="apps" aria-labelledby="apps-heading">
         <div class="section-heading">
           <div><p class="kicker">Optional downloads</p><h2 id="apps-heading">More apps for your TV</h2></div>
-          <p class="section-intro">Saturn’s first-launch setup points you to the default-browser and Persian Keyboard steps. Android asks before either choice is changed. You can reopen setup anytime in Settings. Aurora Store is also available.</p>
+          <p class="section-intro">Add Saturn Browser and Persian Keyboard to the official Couch TV setup. Android will ask before either becomes a default. You can reopen Saturn’s setup any time in its Settings. Aurora Store is also available.</p>
         </div>
         <div class="catalog" id="apps-list" aria-live="polite">
           <p class="news-empty">Loading optional apps…</p>
@@ -303,17 +314,11 @@
         if (!response.ok) throw new Error('update feed unavailable');
         return response.json();
       }).then(function (data) {
-        document.getElementById('version').textContent = 'Version ' + data.version;
-        document.getElementById('news-title').textContent = 'Couch TV ' + data.version;
-        document.getElementById('download-label').textContent = 'Download TV home ' + data.version;
-        document.getElementById('download-button').href = data.url;
         return fetch('news.json', { cache: 'no-store' }).then(function (response) {
           if (!response.ok) throw new Error('release notes unavailable');
           return response.json();
         }).then(function (note) { showNews(note, data.version); });
-      }).catch(function () {
-        document.getElementById('version').textContent = 'Latest version';
-      });
+      }).catch(function () {});
 
       fetch('apps.json', { cache: 'no-store' }).then(function (response) {
         if (!response.ok) throw new Error('app list unavailable');
